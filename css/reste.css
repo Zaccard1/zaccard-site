@@ -1367,3 +1367,81 @@ body.modal-open {
         gap: 36px;
     }
 }
+
+
+/* ===== RESPONSIVE MOBILE : BARRE & TITRE ÉDITORIAL (HOMME, FEMME, NOUVEAUTÉS, COLLECTIONS) ===== */
+@media (max-width: 768px) {
+    .header {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .header-top .logo a {
+        font-size: 16px;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+    }
+
+    .header-top .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .header-top .search-input {
+        width: 110px;
+        font-size: 12px;
+    }
+
+    .header-editorial {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .editorial-signature {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+
+    .editorial-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 14px;
+    }
+
+    .current-category-title {
+        font-size: clamp(26px, 7.5vw, 34px);
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        margin: 0;
+    }
+
+    .sibling-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .header-editorial .nav-link,
+    .sibling-nav .nav-link {
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+    }
+
+    .editorial-desc {
+        font-size: 13px;
+        line-height: 1.45;
+        margin-top: 8px;
+    }
+}
