@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZACCARD | Boutique officielle</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account-drawer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVIGATION ===== -->
+    <header class="header" id="mainHeader">
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <div class="logo">
+                <a href="#">ZACCARD</a>
+            </div>
+
+            <!-- LIENS DE NAVIGATION -->
+            <ul class="nav-links">
+                <li><a href="pages/homme.html">Homme</a></li>
+                <li><a href="pages/femme.html">Femme</a></li>
+                <li><a href="#" class="active">Accueil</a></li>
+                <li><a href="pages/nouveautes.html">Nouveautés</a></li>
+                <li><a href="pages/collections.html">Collections</a></li>
+            </ul>
+
+            <!-- ICÔNES À DROITE -->
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher..." aria-label="Rechercher">
+                </div>
+
+                <button type="button" class="account-trigger-btn" id="accountTriggerBtn" aria-label="Mon compte">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+
+                <a href="#panier" class="cart-link" id="cartLink" aria-label="Mon panier" data-open-cart>
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span class="cart-count" id="cartCount">0</span>
+</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main class="page-content">
+
+        <!-- SECTION HERO (S'ÉLARGIT AU SCROLL) -->
+        <section class="hero-wrapper" id="heroWrapper">
+            <div class="hero-card" id="heroCard">
+
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span>Le Style</span>
+                        <span class="hero-title-indent">Réinventé</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Trois coupes essentielles, un tombé lourd et net, pensé pour durer au-delà des saisons.
+                    </p>
+                    <a href="pages/collections.html" class="hero-btn">Voir la collection</a>
+                </div>
+
+                <!-- Remplace le div ci-dessous par <img src="assets/trois-tshirts.jpg" alt="Trois t-shirts ZACCARD" class="hero-visual-img"> dès que tu as ton visuel -->
+                <div class="hero-visual" aria-label="Présentation visuelle de trois t-shirts ZACCARD">
+                    <div class="hero-visual hero-slideshow" aria-label="Défilement visuel des pièces ZACCARD">
+    <img
+        src="images/NINETYONEFIFTY.jpg"
+        alt="T-shirt gris et noir à manches courtes ZACCARD"
+        class="hero-slide-img is-active"
+    >
+    <img
+        src="images/sans-manche.jpg"
+        alt="T-shirt sans manches noir délavé ZACCARD"
+        class="hero-slide-img"
+    >
+    <img
+        src="images/training1.jpg"
+        alt="T-shirt sans manches noir délavé ZACCARD"
+        class="hero-slide-img"
+    >
+</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- APERÇU VISUEL DES PIÈCES (EN DESSOUS DU HERO AU SCROLL) -->
+        <section class="showcase-section" id="apercu-pieces" aria-label="Aperçu de pièces">
+            <div class="showcase-header">
+                <h2 class="showcase-title">Aperçu des pièces</h2>
+                <span class="showcase-meta">Sélection — Homme &amp; Femme</span>
+            </div>
+
+            <div class="showcase-grid">
+                <!-- Carte 1 : T-shirt manches coude (exemples PNG de test) -->
+                <article class="piece-card">
+                    <div class="piece-img-box">
+                        <div class="piece-slideshow" aria-label="Défilement T-shirt manche coude">
+                            <img src="images/avec-manche.jpg" alt="Modèle test 1 manche coude" class="piece-slide-img is-active">
+                            <img src="images/NINETYONEFIFTY.jpg" alt="Modèle test 2 manche coude" class="piece-slide-img">
+                        </div>
+                    </div>
+                    <div class="piece-info">
+                        <span class="piece-tag">Homme / Femme • Nouveautés</span>
+                        <h3 class="piece-name">T-Shirt Boxy Manche Coude</h3>
+                        <p class="piece-price">65 €</p>
+                    </div>
+                </article>
+
+                <!-- Carte 2 : T-shirt sans manches (exemples PNG de test) -->
+                <article class="piece-card">
+                    <div class="piece-img-box">
+                        <div class="piece-slideshow" aria-label="Défilement T-shirt sans manches">
+                            <img src="images/sans-manche.jpg" alt="Modèle test 1 sans manches" class="piece-slide-img is-active">
+                            <img src="images/sans-manche.jpg" alt="Modèle test 2 sans manches" class="piece-slide-img">
+                        </div>
+                    </div>
+                    <div class="piece-info">
+                        <span class="piece-tag">Homme / Femme • Collections</span>
+                        <h3 class="piece-name">T-Shirt Sans Manches Épaules</h3>
+                        <p class="piece-price">55 €</p>
+                    </div>
+                </article>
+
+                <!-- Carte 3 : Training / Jogging (exemples PNG de test) -->
+                <article class="piece-card">
+                    <div class="piece-img-box">
+                        <div class="piece-slideshow" aria-label="Défilement Training large">
+                            <img src="images/training1.jpg" alt="Modèle test 1 training" class="piece-slide-img is-active">
+                            <img src="images/training2.jpg" alt="Modèle test 2 training" class="piece-slide-img">
+                        </div>
+                    </div>
+                    <div class="piece-info">
+                        <span class="piece-tag">Homme / Femme • Essentiels</span>
+                        <h3 class="piece-name">Training Large ZACCARD</h3>
+                        <p class="piece-price">110 €</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- CLÔTURE DE LA SECTION : TITRE ESPACÉ + GRAND BOUTON -->
+            <div class="showcase-footer">
+                <p class="showcase-cta-heading">EXPLORER L'UNIVERS</p>
+                <a href="pages/collections.html" class="showcase-cta-btn">Voir la collection</a>
+            </div>
+
+            <!-- BOUTON DISCRET RETOUR EN HAUT -->
+        <button
+            type="button"
+            class="scroll-top-btn"
+            id="scrollTopBtn"
+            aria-label="Revenir en haut de la page"
+            title="Haut de page"
+        >
+            ↑
+        </button>
+
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">ZACCARD</span>
+                <span class="footer-year">© 2026</span>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="#mentions-legales">Mentions légales</a></li>
+                <li><a href="#confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ===== TIROIR COMPTE ZACCARD ===== -->
+    <div class="account-backdrop" id="accountBackdrop"></div>
+
+    <aside class="account-drawer" id="accountDrawer" aria-label="Espace compte ZACCARD" aria-hidden="true">
+        <div class="account-drawer-header">
+            <div>
+                <span class="account-drawer-kicker">Maison ZACCARD</span>
+                <h2 class="account-drawer-heading">Compte</h2>
+            </div>
+            <button type="button" class="account-close-btn" id="accountCloseBtn" aria-label="Fermer l'espace compte">
+                &times;
+            </button>
+        </div>
+
+        <div class="account-drawer-body">
+            <!-- VUE VISITEUR NON CONNECTÉ -->
+            <div id="accountGuestView">
+                <div class="account-tabs" role="tablist">
+                    <button type="button" class="account-tab-btn is-active" role="tab" aria-selected="true" data-account-tab="login">
+                        Connexion
+                    </button>
+                    <button type="button" class="account-tab-btn" role="tab" aria-selected="false" data-account-tab="register">
+                        Créer un compte
+                    </button>
+                </div>
+
+                <!-- ONGLET CONNEXION -->
+                <form class="account-form" id="accountLoginForm" novalidate>
+                    <div class="account-field">
+                        <label for="loginEmail" class="account-label">E-mail</label>
+                        <input type="email" id="loginEmail" class="account-input" placeholder="nom@exemple.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="loginPassword" class="account-label">Mot de passe</label>
+                        <input type="password" id="loginPassword" class="account-input" placeholder="••••••••" autocomplete="current-password" required>
+                    </div>
+
+                    <p class="account-message" id="accountLoginMessage" role="alert"></p>
+
+                    <button type="submit" class="account-submit-btn">Se connecter</button>
+                </form>
+
+                <!-- ONGLET CRÉER UN COMPTE -->
+                <form class="account-form" id="accountRegisterForm" hidden novalidate>
+                    <div class="account-row-2">
+                        <div class="account-field">
+                            <label for="regNom" class="account-label">Nom</label>
+                            <input type="text" id="regNom" class="account-input" placeholder="Dupont" autocomplete="family-name" required>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="regPrenom" class="account-label">Prénom</label>
+                            <input type="text" id="regPrenom" class="account-input" placeholder="Camille" autocomplete="given-name" required>
+                        </div>
+                    </div>
+
+                    <div class="account-field">
+                        <span class="account-label">Sexe</span>
+                        <div class="account-gender-group">
+                            <label class="account-gender-option">
+                                <input type="radio" name="regSexe" value="Homme" required>
+                                <span class="account-gender-pill">Homme</span>
+                            </label>
+                            <label class="account-gender-option">
+                                <input type="radio" name="regSexe" value="Femme" required>
+                                <span class="account-gender-pill">Femme</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="regEmail" class="account-label">E-mail</label>
+                        <input type="email" id="regEmail" class="account-input" placeholder="nom@exemple.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="regPassword" class="account-label">Mot de passe</label>
+                        <input type="password" id="regPassword" class="account-input" placeholder="8 caractères min., 1 majuscule, 1 chiffre" autocomplete="new-password" required>
+
+                        <div class="password-strength" id="passwordStrength" aria-live="polite">
+                            <div class="password-strength-track">
+                                <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                            </div>
+                            <span class="password-strength-text" id="passwordStrengthText">
+                                8 caractères minimum, 1 majuscule et 1 chiffre
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="regTelephone" class="account-label">
+                            Téléphone <span class="account-optional">(optionnel)</span>
+                        </label>
+                        <input type="tel" id="regTelephone" class="account-input" placeholder="+32 ... / +33 ..." autocomplete="tel">
+                    </div>
+
+                    <div class="account-field">
+                        <label for="regLieu" class="account-label">Ville ou Pays</label>
+                        <input type="text" id="regLieu" class="account-input" placeholder="Ex. Charleroi, Binche, Anvers, Belgique..." required>
+                    </div>
+
+                    <div class="account-captcha-box">
+                        <label class="account-captcha-label" for="regCaptcha">
+                            <input type="checkbox" id="regCaptcha" class="account-captcha-checkbox" required>
+                            <span>Je ne suis pas un robot</span>
+                        </label>
+                        <span class="account-captcha-badge">Vérification<br>ZACCARD</span>
+                    </div>
+
+                    <p class="account-message" id="accountRegisterMessage" role="alert"></p>
+
+                    <button type="submit" class="account-submit-btn">Créer mon compte</button>
+                </form>
+            </div>
+
+            <!-- VUE MEMBRE CONNECTÉ -->
+            <div class="account-member-view" id="accountMemberView" hidden>
+                <div class="account-member-top">
+                    <span class="account-member-badge">Membre ZACCARD</span>
+                    <h3 class="account-greeting" id="accountGreeting">Bonjour</h3>
+                </div>
+
+                <div class="account-summary-card" id="accountSummary"></div>
+
+                <div class="account-member-actions">
+                    <button type="button" class="account-secondary-btn" id="openCartFromAccountBtn">
+                        Voir mon panier
+                    </button>
+                    <button type="button" class="account-logout-btn" id="accountLogoutBtn">
+                        Se déconnecter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        
+const header = document.getElementById('mainHeader');
+const heroCard = document.getElementById('heroCard');
+
+let targetExpand = 0;
+let currentExpand = 0;
+let animationFrame = null;
+
+function animateExpansion() {
+    currentExpand += (targetExpand - currentExpand) * 0.045;
+
+    if (Math.abs(targetExpand - currentExpand) < 0.001) {
+        currentExpand = targetExpand;
+    }
+
+    heroCard.style.setProperty('--expand', currentExpand.toFixed(3));
+
+    if (currentExpand !== targetExpand) {
+        animationFrame = requestAnimationFrame(animateExpansion);
+    } else {
+        animationFrame = null;
+    }
+}
+
+function handleScroll() {
+    const scrollY = window.scrollY;
+
+    if (scrollY > 15) {
+        header.classList.add('is-hidden');
+    } else {
+        header.classList.remove('is-hidden');
+    }
+
+    document.body.classList.toggle('dark-section', scrollY > 40);
+
+    targetExpand = Math.min(Math.max(scrollY / 650, 0), 1);
+
+    if (animationFrame === null) {
+        animationFrame = requestAnimationFrame(animateExpansion);
+    }
+}
+
+window.addEventListener('scroll', handleScroll, { passive: true });
+handleScroll();
+
+    </script>
+
+    <script>
+    const heroSlides = document.querySelectorAll('.hero-slide-img');
+    if (heroSlides.length > 1) {
+        let currentSlide = 0;
+        let isAnimating = false;
+
+        setInterval(() => {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const outgoing = heroSlides[currentSlide];
+            const nextIndex = (currentSlide + 1) % heroSlides.length;
+            const incoming = heroSlides[nextIndex];
+
+            // Nettoie tout état précédent et place la suivante à droite sans transition
+            heroSlides.forEach((slide) => {
+                if (slide !== outgoing && slide !== incoming) {
+                    slide.style.transition = 'none';
+                    slide.classList.remove('is-active', 'is-leaving');
+                    slide.style.opacity = '0';
+                    slide.style.transform = 'translateX(110%)';
+                }
+            });
+
+            incoming.style.transition = 'none';
+            incoming.classList.remove('is-active', 'is-leaving');
+            incoming.style.opacity = '0';
+            incoming.style.transform = 'translateX(110%)';
+
+            // Force le navigateur à enregistrer la position de départ à droite
+            void incoming.offsetWidth;
+
+            // Réactive la transition identique pour les deux pièces
+            outgoing.style.transition = '';
+            incoming.style.transition = '';
+            outgoing.style.opacity = '';
+            outgoing.style.transform = '';
+            incoming.style.opacity = '';
+            incoming.style.transform = '';
+
+            // Lance le mouvement coordonné : l'une part à gauche, l'autre arrive de la droite
+            outgoing.classList.remove('is-active');
+            outgoing.classList.add('is-leaving');
+            incoming.classList.add('is-active');
+
+            currentSlide = nextIndex;
+
+            setTimeout(() => {
+                outgoing.classList.remove('is-leaving');
+                isAnimating = false;
+            }, 1120);
+        }, 3000);
+    }
+</script>
+
+
+<script>
+    const pieceSlideshows = document.querySelectorAll('.piece-slideshow');
+
+    pieceSlideshows.forEach((slideshow, boxIndex) => {
+        const slides = slideshow.querySelectorAll('.piece-slide-img');
+        if (slides.length <= 1) return;
+
+        let current = 0;
+        let animating = false;
+
+        function stepSlide() {
+            if (animating) return;
+            animating = true;
+
+            const outgoing = slides[current];
+            const next = (current + 1) % slides.length;
+            const incoming = slides[next];
+
+            slides.forEach((img) => {
+                if (img !== outgoing && img !== incoming) {
+                    img.style.transition = 'none';
+                    img.classList.remove('is-active', 'is-leaving');
+                    img.style.opacity = '0';
+                    img.style.transform = 'translateX(110%)';
+                }
+            });
+
+            incoming.style.transition = 'none';
+            incoming.classList.remove('is-active', 'is-leaving');
+            incoming.style.opacity = '0';
+            incoming.style.transform = 'translateX(110%)';
+
+            void incoming.offsetWidth;
+
+            outgoing.style.transition = '';
+            incoming.style.transition = '';
+            outgoing.style.opacity = '';
+            outgoing.style.transform = '';
+            incoming.style.opacity = '';
+            incoming.style.transform = '';
+
+            outgoing.classList.remove('is-active');
+            outgoing.classList.add('is-leaving');
+            incoming.classList.add('is-active');
+
+            current = next;
+
+            setTimeout(() => {
+                outgoing.classList.remove('is-leaving');
+                animating = false;
+            }, 1120);
+        }
+
+        // Décalage léger entre les 3 encadrés (0s, 1s, 2s)
+        setTimeout(() => {
+            setInterval(stepSlide, 3200);
+        }, boxIndex * 1000);
+    });
+</script>
+
+<script>
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    if (scrollTopBtn) {
+        function toggleScrollTopVisibility() {
+            const shouldShow = window.scrollY > 320;
+            scrollTopBtn.classList.toggle('is-visible', shouldShow);
+        }
+
+        window.addEventListener('scroll', toggleScrollTopVisibility, { passive: true });
+        toggleScrollTopVisibility();
+
+        scrollTopBtn.addEventListener('click', () => {
+            const startY = window.scrollY;
+            if (startY <= 0) return;
+
+            const duration = 450; // Remontée rapide et fluide en 0,45s
+            const startTime = performance.now();
+
+            function animateScrollUp(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / duration);
+                // Décélération douce en fin de remontée
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+
+                window.scrollTo(0, Math.round(startY * (1 - easeOut)));
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateScrollUp);
+                }
+            }
+
+            requestAnimationFrame(animateScrollUp);
+        });
+    }
+</script>
+
+<script src="js/app.js"></script>
+<script src="js/cart-drawer.js"></script>
+<script src="js/search.js" defer></script>
+<script src="js/account-drawer.js"></script>
+
+</body>
+</html>

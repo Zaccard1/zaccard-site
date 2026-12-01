@@ -1,0 +1,509 @@
+/* ===== TIROIR COMPTE ZACCARD (DROITE -> GAUCHE) ===== */
+body.account-drawer-open {
+    overflow: hidden;
+}
+
+.account-trigger-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.account-trigger-btn:hover {
+    transform: translateY(-1.5px);
+    opacity: 0.75;
+}
+
+.account-trigger-btn.is-connected::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #141414;
+}
+
+.account-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    background-color: rgba(11, 11, 12, 0.36);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.35s ease;
+}
+
+.account-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.account-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    width: min(560px, 54vw);
+    min-width: 340px;
+    max-width: 100vw;
+    background-color: #F7F6F2;
+    color: #141414;
+    border-left: 1px solid rgba(20, 20, 20, 0.14);
+    box-shadow: -20px 0 55px rgba(11, 11, 12, 0.16);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.account-drawer.is-open {
+    transform: translateX(0);
+}
+
+.account-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+}
+
+.account-drawer-kicker {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.56);
+    margin-bottom: 4px;
+}
+
+.account-drawer-heading {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: #141414;
+}
+
+.account-close-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid rgba(20, 20, 20, 0.18);
+    color: #141414;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.account-close-btn:hover {
+    background-color: #0B0B0C;
+    color: #F7F6F2;
+    transform: rotate(90deg);
+}
+
+.account-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px 36px;
+}
+
+/* Onglets Connexion / Créer un compte */
+.account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+    margin-bottom: 24px;
+}
+
+.account-tab-btn {
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.55);
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.account-tab-btn.is-active {
+    color: #141414;
+    border-bottom-color: #141414;
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.account-form[hidden] {
+    display: none;
+}
+
+.account-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.account-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.72);
+}
+
+.account-optional {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.04em;
+    color: rgba(20, 20, 20, 0.48);
+}
+
+.account-input,
+.account-select {
+    height: 42px;
+    padding: 0 12px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(20, 20, 20, 0.2);
+    color: #141414;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.account-input:focus,
+.account-select:focus {
+    border-color: #141414;
+    background-color: #FFFFFF;
+}
+
+/* Choix Sexe : Homme / Femme */
+.account-gender-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.account-gender-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.account-gender-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.account-gender-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1px solid rgba(20, 20, 20, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.72);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.account-gender-option input:checked + .account-gender-pill {
+    background-color: #0B0B0C;
+    color: #F7F6F2;
+    border-color: #0B0B0C;
+}
+
+/* Bloc vérification "Je ne suis pas un robot" */
+.account-captcha-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background-color: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(20, 20, 20, 0.18);
+}
+
+.account-captcha-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    color: #141414;
+    user-select: none;
+}
+
+.account-captcha-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #0B0B0C;
+    cursor: pointer;
+}
+
+.account-captcha-badge {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.5);
+    text-align: right;
+}
+
+.account-submit-btn {
+    margin-top: 4px;
+    height: 46px;
+    padding: 0 22px;
+    background-color: #0B0B0C;
+    color: #F7F6F2;
+    border: 1px solid #0B0B0C;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.account-submit-btn:hover {
+    background-color: transparent;
+    color: #0B0B0C;
+}
+
+.account-message {
+    min-height: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #8A2424;
+}
+
+/* Vue Membre connecté */
+.account-member-view[hidden] {
+    display: none;
+}
+
+.account-member-top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+    margin-bottom: 20px;
+}
+
+.account-member-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(20, 20, 20, 0.26);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #141414;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.account-greeting {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.25;
+    color: #141414;
+}
+
+.account-summary-card {
+    padding: 14px 16px;
+    border: 1px solid rgba(20, 20, 20, 0.12);
+    background-color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 22px;
+}
+
+.account-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.07);
+    font-size: 12px;
+}
+
+.account-summary-row:last-child {
+    border-bottom: none;
+}
+
+.account-summary-key {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(20, 20, 20, 0.56);
+}
+
+.account-summary-val {
+    color: #141414;
+    text-align: right;
+}
+
+.account-member-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.account-secondary-btn {
+    height: 42px;
+    padding: 0 18px;
+    background: transparent;
+    color: #141414;
+    border: 1px solid #141414;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.account-secondary-btn:hover {
+    background-color: #0B0B0C;
+    color: #F7F6F2;
+}
+
+.account-logout-btn {
+    height: 40px;
+    padding: 0 18px;
+    background: transparent;
+    color: rgba(20, 20, 20, 0.72);
+    border: 1px solid rgba(20, 20, 20, 0.22);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.account-logout-btn:hover {
+    border-color: #141414;
+    color: #141414;
+}
+
+@media (max-width: 768px) {
+    .account-drawer {
+        width: 100vw;
+        min-width: 0;
+    }
+
+    .account-row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== JAUGE DE FORCE DU MOT DE PASSE ===== */
+.password-strength {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.password-strength-track {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(20, 20, 20, 0.12);
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #B83232;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.3s ease;
+}
+
+.password-strength-bar.is-weak {
+    width: 33%;
+    background-color: #B83232;
+}
+
+.password-strength-bar.is-medium {
+    width: 66%;
+    background-color: #D47A1E;
+}
+
+.password-strength-bar.is-strong {
+    width: 100%;
+    background-color: #2E7D4F;
+}
+
+.password-strength-text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(20, 20, 20, 0.56);
+    transition: color 0.25s ease;
+}
+
+.password-strength-text.is-weak {
+    color: #B83232;
+}
+
+.password-strength-text.is-medium {
+    color: #B56312;
+}
+
+.password-strength-text.is-strong {
+    color: #2E7D4F;
+}

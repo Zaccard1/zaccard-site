@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZACCARD | Femme — Le Style Réinventé</title>
+
+    <link rel="stylesheet" href="../css/reste.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVIGATION INTÉGRÉE (HOMME) ===== -->
+    <header class="header" id="hommeHeader">
+        <div class="header-top">
+            <!-- LOGO ZACCARD -->
+            <div class="logo">
+                <a href="../index.html">ZACCARD</a>
+            </div>
+
+            <!-- LOUPE + PANIER IDENTIQUES À L'ACCUEIL -->
+            <div class="nav-icons">
+                <div class="search-box" id="searchBox">
+                    <i class="fa-solid fa-magnifying-glass search-icon" id="searchIcon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Rechercher..." aria-label="Rechercher">
+                </div>
+
+                <a href="panier.html" class="cart-link" aria-label="Mon panier">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- BLOC INTÉGRÉ : SIGNATURE -> HOMME EN LIEN + TITRE FEMME + LIENS À CÔTÉ -> DESCRIPTION -->
+<div class="header-editorial">
+    <span class="editorial-signature">Le Style Réinventé</span>
+
+    <div class="editorial-title-row">
+        <a href="homme.html" class="nav-link">Homme</a>
+
+        <h1 class="current-category-title">FEMME</h1>
+
+        <nav class="sibling-nav" aria-label="Autres catégories">
+            <a href="nouveautes.html" class="nav-link">Nouveautés</a>
+            <a href="collections.html" class="nav-link">Collections</a>
+        </nav>
+    </div>
+
+    <p class="editorial-desc">
+        Coupes boxy à manches coude, pièces sans manches aux épaules travaillées et trainings amples.
+    </p>
+</div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL : PRÉSENTATION LIGNE PAR LIGNE -->
+    <main class="page-content">
+        <section class="catalogue-editorial" aria-label="Sélection Homme">
+
+            <!-- LIGNE 1 : T-SHIRT AVEC MANCHES (VISUEL À GAUCHE) -->
+            <article class="look-row look-row--left" data-piece-trigger="manche-coude">
+                <div class="look-media">
+                    <img src="../images/Top-Boxy-Manche-Coude.jpg" alt="T-Shirt Boxy Manche Coude Homme" class="look-img">
+                </div>
+
+                <div class="look-details">
+                    <span class="look-subtitle">Essentiel — Coupe Courte</span>
+                    <h2 class="look-title">Top Boxy Manche Coude</h2>
+                    <p class="look-summary">
+                        Une coupe courte et structurée avec des manches coude pensées pour un tombé net et naturel.
+                    </p>
+                    <ul class="look-specs">
+                        <li><strong>Matière :</strong> Coton lourd peigné (fictif)</li>
+                        <li><strong>Coupe :</strong> Courte et boxy, épaules légèrement tombantes</li>
+                        <li><strong>Finition :</strong> Col bord-côte épais et coutures renforcées</li>
+                    </ul>
+                    <p class="look-price">68 €</p>
+                </div>
+            </article>
+
+            <hr class="look-divider" aria-hidden="true">
+
+            <!-- LIGNE 2 : T-SHIRT SANS MANCHES (VISUEL DÉCALÉ VERS LA DROITE) -->
+            <article class="look-row look-row--right" data-piece-trigger="sans-manches">
+                <div class="look-media">
+                    <img src="../images/Débardeur-Épaules-Sculptées.jpg" alt="T-Shirt Sans Manches Épaules Homme" class="look-img">
+                </div>
+
+                <div class="look-details">
+                    <span class="look-subtitle">Silhouette — Sans Manches</span>
+                    <h2 class="look-title">Débardeur Épaules Sculptées</h2>
+                    <p class="look-summary">
+                       Un modèle sans manches aux lignes épurées qui dégage l'épaule tout en gardant une tenue affirmée.
+                    </p>
+                    <ul class="look-specs">
+                        <li><strong>Matière :</strong> Maille coton haute densité (fictif)</li>
+                        <li><strong>Coupe :</strong> Droite et ajustée avec tombé fluide</li>
+                        <li><strong>Finition :</strong> Bordures nettes et surpiqûres discrètes</li>
+                    </ul>
+                    <p class="look-price">60 €</p>
+                </div>
+            </article>
+
+            <hr class="look-divider" aria-hidden="true">
+
+            <!-- LIGNE 3 : JOGGING / TRAINING (VISUEL À GAUCHE) -->
+            <article class="look-row look-row--left" data-piece-trigger="jogging">
+                <div class="look-media">
+                    <img src="../images/Pantalon-Large-Studio.jpg" alt="Training Large Homme" class="look-img">
+                </div>
+
+                <div class="look-details">
+                    <span class="look-subtitle">Mouvement — Volume Fluide</span>
+                    <h2 class="look-title">Pantalon Large Studio</h2>
+                    <p class="look-summary">
+                       Un volume généreux et souple qui associe confort quotidien et allure soignée, du matin jusqu'au soir.
+                    </p>
+                    <ul class="look-specs">
+                        <li><strong>Matière :</strong> Molleton épais bouclé (fictif)</li>
+                        <li><strong>Coupe :</strong> Jambe large et fluide, taille élastiquée</li>
+                        <li><strong>Détails :</strong> Poches intégrées et tombé long net</li>
+                    </ul>
+                    <p class="look-price">115 €</p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ===== FENÊTRE FICHE PRODUIT PARTAGÉE (ARTICLES 1, 2 ET 3) ===== -->
+        <div class="piece-modal-backdrop" id="pieceModalBackdrop" aria-hidden="true">
+            <div class="piece-modal" id="pieceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Fermer la fenêtre">
+                    ×
+                </button>
+
+                <div class="modal-layout">
+                    <div class="modal-visual">
+                        <img src="../images/avec-manche.jpg" alt="T-Shirt Manche Coude ZACCARD" class="modal-img" id="modalImg">
+                    </div>
+
+                    <div class="modal-body">
+                        <span class="modal-kicker" id="modalKicker">Essentiel — Coupe Boxy</span>
+                        <h2 class="modal-title" id="modalTitle">T-Shirt Manche Coude</h2>
+                        <p class="modal-price" id="modalPrice">65 €</p>
+
+                        <p class="modal-lead" id="modalLead">
+                            Conçu pour offrir un volume net et équilibré avec une manche qui tombe juste au coude.
+                        </p>
+
+                        <!-- Caractéristiques techniques -->
+                        <div class="modal-tech">
+                            <h3 class="modal-section-label">Caractéristiques techniques</h3>
+                            <ul class="modal-tech-list" id="modalTechList">
+                                <li><strong>Composition :</strong> 100 % coton biologique peigné (fictif)</li>
+                                <li><strong>Grammage :</strong> 320 g/m² — jersey lourd à main sèche (fictif)</li>
+                                <li><strong>Coupe :</strong> Boxy courte, épaules tombantes, manches coude</li>
+                                <li><strong>Col :</strong> Bord-côte double épaisseur 2,4 cm indéformable</li>
+                                <li><strong>Entretien :</strong> Lavage à 30 °C sur l'envers, séchage à plat</li>
+                            </ul>
+                        </div>
+
+                        <!-- Choix de la taille -->
+                        <div class="modal-control-group">
+                            <span class="modal-section-label">Taille</span>
+                            <div class="size-selector" id="sizeSelector" role="radiogroup" aria-label="Choisir une taille">
+                                <button type="button" class="size-btn" data-size="S">S</button>
+                                <button type="button" class="size-btn is-selected" data-size="M">M</button>
+                                <button type="button" class="size-btn" data-size="L">L</button>
+                                <button type="button" class="size-btn" data-size="XL">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Choix de la quantité -->
+                        <div class="modal-control-group">
+                            <span class="modal-section-label">Quantité</span>
+                            <div class="qty-selector">
+                                <button type="button" class="qty-btn" id="qtyMinus" aria-label="Diminuer la quantité">−</button>
+                                <span class="qty-value" id="qtyValue">1</span>
+                                <button type="button" class="qty-btn" id="qtyPlus" aria-label="Augmenter la quantité">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Actions : Favoris, Panier, Retirer, Achat direct -->
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary-action" id="favoriteBtn" aria-pressed="false">
+                                <i class="fa-regular fa-heart" id="favoriteIcon"></i>
+                                <span id="favoriteLabel">Mettre en favoris</span>
+                            </button>
+
+                            <button type="button" class="btn-primary-action" id="addToCartBtn">
+                                Ajouter au panier
+                            </button>
+
+                            <button type="button" class="btn-remove-action" id="removeFromCartBtn">
+                                Retirer du panier
+                            </button>
+
+                            <button type="button" class="btn-buy-now" id="buyNowBtn">
+                                Acheter directement
+                            </button>
+                        </div>
+
+                        <p class="modal-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">ZACCARD</span>
+                <span class="footer-year">© 2026</span>
+            </div>
+
+            <button
+                type="button"
+                class="scroll-top-btn"
+                id="scrollTopBtn"
+                aria-label="Revenir en haut de la page"
+                title="Haut de page"
+            >
+                <span class="scroll-top-arrow"></span>
+                <span class="scroll-top-label">Haut de page</span>
+            </button>
+
+            <ul class="footer-links">
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+                <li><a href="politique-de-confidentialite.html">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </footer>
+
+
+
+    <!-- ===== FENÊTRE FICHE PRODUIT (ARTICLE 1 : MANCHES COUDE) ===== -->
+    <div class="piece-modal-backdrop" id="pieceModalBackdrop" aria-hidden="true">
+        <div class="piece-modal" id="pieceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Fermer la fenêtre">
+                ×
+            </button>
+
+            <div class="modal-layout">
+                <div class="modal-visual">
+                    <img src="../images/avec-manche.jpg" alt="T-Shirt Manche Coude ZACCARD" class="modal-img">
+                </div>
+
+                <div class="modal-body">
+                    <span class="modal-kicker">Essentiel — Coupe Boxy</span>
+                    <h2 class="modal-title" id="modalTitle">T-Shirt Manche Coude</h2>
+                    <p class="modal-price">65 €</p>
+
+                    <p class="modal-lead">
+                        Conçu pour offrir un volume net et équilibré avec une manche qui tombe juste au coude.
+                    </p>
+
+                    <!-- Caractéristiques techniques -->
+                    <div class="modal-tech">
+                        <h3 class="modal-section-label">Caractéristiques techniques</h3>
+                        <ul class="modal-tech-list">
+                            <li><strong>Composition :</strong> 100 % coton biologique peigné (fictif)</li>
+                            <li><strong>Grammage :</strong> 320 g/m² — jersey lourd à main sèche (fictif)</li>
+                            <li><strong>Coupe :</strong> Boxy courte, épaules tombantes, manches coude</li>
+                            <li><strong>Col :</strong> Bord-côte double épaisseur 2,4 cm indéformable</li>
+                            <li><strong>Entretien :</strong> Lavage à 30 °C sur l'envers, séchage à plat</li>
+                        </ul>
+                    </div>
+
+                    <!-- Choix de la taille -->
+                    <div class="modal-control-group">
+                        <span class="modal-section-label">Taille</span>
+                        <div class="size-selector" id="sizeSelector" role="radiogroup" aria-label="Choisir une taille">
+                            <button type="button" class="size-btn" data-size="S">S</button>
+                            <button type="button" class="size-btn is-selected" data-size="M">M</button>
+                            <button type="button" class="size-btn" data-size="L">L</button>
+                            <button type="button" class="size-btn" data-size="XL">XL</button>
+                        </div>
+                    </div>
+
+                    <!-- Choix de la quantité -->
+                    <div class="modal-control-group">
+                        <span class="modal-section-label">Quantité</span>
+                        <div class="qty-selector">
+                            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Diminuer la quantité">−</button>
+                            <span class="qty-value" id="qtyValue">1</span>
+                            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Augmenter la quantité">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions : Favoris, Panier, Achat direct -->
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary-action" id="favoriteBtn" aria-pressed="false">
+                            <i class="fa-regular fa-heart" id="favoriteIcon"></i>
+                            <span id="favoriteLabel">Mettre en favoris</span>
+                        </button>
+
+                        <button type="button" class="btn-primary-action" id="addToCartBtn">
+                            Ajouter au panier
+                        </button>
+
+                        <button type="button" class="btn-buy-now" id="buyNowBtn">
+                            Acheter directement
+                        </button>
+                    </div>
+
+                    <p class="modal-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== RECHERCHE EXTENSIBLE =====
+        const searchBox = document.getElementById('searchBox');
+        const searchIcon = document.getElementById('searchIcon');
+        const searchInput = document.getElementById('searchInput');
+
+        if (searchBox && searchIcon && searchInput) {
+            searchIcon.addEventListener('click', () => {
+                searchBox.classList.toggle('is-open');
+                if (searchBox.classList.contains('is-open')) {
+                    searchInput.focus();
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchBox.contains(e.target) && searchInput.value.trim() === '') {
+                    searchBox.classList.remove('is-open');
+                }
+            });
+        }
+
+        // ===== BOUTON RETOUR EN HAUT RAPIDE =====
+        
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    if (scrollTopBtn) {
+        function toggleScrollTopVisibility() {
+            const scrollPosition = window.scrollY + window.innerHeight;
+            const pageHeight = document.documentElement.scrollHeight;
+            const isAtBottom = scrollPosition >= pageHeight - 25;
+
+            scrollTopBtn.classList.toggle('is-visible', isAtBottom);
+        }
+
+        window.addEventListener('scroll', toggleScrollTopVisibility, { passive: true });
+        window.addEventListener('resize', toggleScrollTopVisibility, { passive: true });
+        toggleScrollTopVisibility();
+
+        scrollTopBtn.addEventListener('click', () => {
+            const startY = window.scrollY;
+            if (startY <= 0) return;
+
+            const duration = 450;
+            const startTime = performance.now();
+
+            function animateScrollUp(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / duration);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+
+                window.scrollTo(0, Math.round(startY * (1 - easeOut)));
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateScrollUp);
+                }
+            }
+
+            requestAnimationFrame(animateScrollUp);
+        });
+    }
+</script>
+
+<script>
+    // ===== APPARITION PROGRESSIVE DES LIGNES AU SCROLL =====
+    const revealRows = document.querySelectorAll('.look-row');
+
+    if (revealRows.length > 0) {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            revealRows.forEach((row) => row.classList.add('is-revealed'));
+        } else {
+            const rowObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    root: null,
+                    rootMargin: '0px 0px -8% 0px',
+                    threshold: 0.12
+                }
+            );
+
+            revealRows.forEach((row) => rowObserver.observe(row));
+        }
+    }
+</script>
+
+<script>
+        const HOMME_PIECES = {
+    'manche-coude': {
+        id: 'femme-manche-coude',
+        name: 'Top Boxy Manche Coude',
+        kicker: 'Essentiel — Coupe Courte',
+        price: '68 €',
+        unitPrice: 68,
+        image: 'images/Top-Boxy-Manche-Coude.jpg',
+        alt: 'Top Boxy Manche Coude ZACCARD Femme',
+        lead: 'Une coupe courte et structurée avec des manches coude pensées pour un tombé net et naturel.',
+        specs: [
+            '<strong>Matière :</strong> Coton lourd peigné (fictif)',
+            '<strong>Coupe :</strong> Courte et boxy, épaules légèrement tombantes',
+            '<strong>Finition :</strong> Col bord-côte épais et coutures renforcées'
+        ]
+    },
+    'sans-manches': {
+        id: 'femme-debardeur-epaules',
+        name: 'Débardeur Épaules Sculptées',
+        kicker: 'Silhouette — Sans Manches',
+        price: '60 €',
+        unitPrice: 60,
+        image: 'images/Débardeur-Épaules-Sculptées.jpg',
+        alt: 'Débardeur Épaules Sculptées ZACCARD Femme',
+        lead: 'Un modèle sans manches aux lignes épurées qui dégage l’épaule tout en gardant une tenue affirmée.',
+        specs: [
+            '<strong>Matière :</strong> Maille coton haute densité (fictif)',
+            '<strong>Coupe :</strong> Droite et ajustée avec tombé fluide',
+            '<strong>Finition :</strong> Bordures nettes et surpiqûres discrètes'
+        ]
+    },
+    'jogging': {
+        id: 'femme-pantalon-studio',
+        name: 'Pantalon Large Studio',
+        kicker: 'Mouvement — Volume Fluide',
+        price: '115 €',
+        unitPrice: 115,
+        image: 'images/Pantalon-Large-Studio.jpg',
+        alt: 'Pantalon Large Studio ZACCARD Femme',
+        lead: 'Un volume généreux et souple qui associe confort quotidien et allure soignée, du matin jusqu’au soir.',
+        specs: [
+            '<strong>Matière :</strong> Molleton épais bouclé (fictif)',
+            '<strong>Coupe :</strong> Jambe large et fluide, taille élastiquée',
+            '<strong>Détails :</strong> Poches intégrées et tombé long net'
+        ]
+    }
+};
+
+        const pieceTriggers = document.querySelectorAll('[data-piece-trigger]');
+        const modalBackdrop = document.getElementById('pieceModalBackdrop');
+        const modalCloseBtns = document.querySelectorAll('.modal-close-btn');
+        const modalImg = document.getElementById('modalImg');
+        const modalKicker = document.getElementById('modalKicker');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalLead = document.getElementById('modalLead');
+        const modalTechList = document.getElementById('modalTechList');
+        const sizeButtons = document.querySelectorAll('#sizeSelector .size-btn');
+        const qtyMinus = document.getElementById('qtyMinus');
+        const qtyPlus = document.getElementById('qtyPlus');
+        const qtyValue = document.getElementById('qtyValue');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        const favoriteIcon = document.getElementById('favoriteIcon');
+        const favoriteLabel = document.getElementById('favoriteLabel');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const removeFromCartBtn = document.getElementById('removeFromCartBtn');
+        const buyNowBtn = document.getElementById('buyNowBtn');
+        const modalFeedback = document.getElementById('modalFeedback');
+
+        let activePieceKey = 'manche-coude';
+        let selectedSize = 'M';
+        let quantity = 1;
+
+        function syncFavoriteUi() {
+            const isFav = typeof isZaccardFavorite === 'function' ? isZaccardFavorite(activePieceKey) : false;
+            if (favoriteBtn) {
+                favoriteBtn.classList.toggle('is-active', isFav);
+                favoriteBtn.setAttribute('aria-pressed', String(isFav));
+            }
+            if (favoriteIcon) {
+                favoriteIcon.className = isFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+            }
+            if (favoriteLabel) {
+                favoriteLabel.textContent = isFav ? 'Dans les favoris' : 'Mettre en favoris';
+            }
+        }
+
+        function resetControlsForPiece() {
+            quantity = 1;
+            if (qtyValue) qtyValue.textContent = '1';
+            if (modalFeedback) modalFeedback.textContent = '';
+            syncFavoriteUi();
+        }
+
+        function fillModalWithPiece(pieceKey) {
+            const piece = HOMME_PIECES[pieceKey] || HOMME_PIECES['manche-coude'];
+            activePieceKey = HOMME_PIECES[pieceKey] ? pieceKey : 'manche-coude';
+
+            if (modalKicker) modalKicker.textContent = piece.kicker;
+            if (modalTitle) modalTitle.textContent = piece.name;
+            if (modalPrice) modalPrice.textContent = piece.price;
+            if (modalLead) modalLead.textContent = piece.lead;
+
+            if (modalImg) {
+                modalImg.classList.add('is-switching');
+                setTimeout(() => {
+                    modalImg.src = '../' + piece.image;
+                    modalImg.alt = piece.alt;
+                    modalImg.classList.remove('is-switching');
+                }, 110);
+            }
+
+            if (modalTechList) {
+                modalTechList.innerHTML = piece.specs.map((line) => `<li>${line}</li>`).join('');
+            }
+
+            resetControlsForPiece();
+        }
+
+        function openPieceModal(pieceKey) {
+            if (!modalBackdrop) return;
+            fillModalWithPiece(pieceKey);
+            modalBackdrop.classList.add('is-open');
+            modalBackdrop.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+        }
+
+        function closePieceModal() {
+            if (!modalBackdrop) return;
+            modalBackdrop.classList.remove('is-open');
+            modalBackdrop.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+        }
+
+        pieceTriggers.forEach((trigger) => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                openPieceModal(trigger.getAttribute('data-piece-trigger'));
+            });
+        });
+
+        modalCloseBtns.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                closePieceModal();
+            });
+        });
+
+        if (modalBackdrop) {
+            modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === modalBackdrop) closePieceModal();
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('is-open')) {
+                closePieceModal();
+            }
+        });
+
+        sizeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                sizeButtons.forEach((b) => b.classList.remove('is-selected'));
+                btn.classList.add('is-selected');
+                selectedSize = btn.dataset.size || 'M';
+                if (modalFeedback) modalFeedback.textContent = '';
+            });
+        });
+
+        if (qtyMinus && qtyPlus && qtyValue) {
+            qtyMinus.addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity -= 1;
+                    qtyValue.textContent = String(quantity);
+                }
+            });
+
+            qtyPlus.addEventListener('click', () => {
+                if (quantity < 20) {
+                    quantity += 1;
+                    qtyValue.textContent = String(quantity);
+                }
+            });
+        }
+
+        if (favoriteBtn) {
+            favoriteBtn.addEventListener('click', () => {
+                const piece = HOMME_PIECES[activePieceKey];
+                if (typeof toggleZaccardFavorite === 'function') {
+                    const added = toggleZaccardFavorite({
+                        id: piece.id,
+                        name: piece.name,
+                        size: selectedSize,
+                        unitPrice: piece.unitPrice,
+                        image: piece.image
+                    });
+                    syncFavoriteUi();
+                    if (modalFeedback) {
+                        modalFeedback.textContent = added
+                            ? `${piece.name} (taille ${selectedSize}) ajouté aux favoris.`
+                            : `${piece.name} retiré des favoris.`;
+                    }
+                }
+            });
+        }
+
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', () => {
+                const piece = HOMME_PIECES[activePieceKey];
+                if (typeof addItemToZaccardCart === 'function') {
+                    addItemToZaccardCart({
+                        id: piece.id,
+                        name: piece.name,
+                        size: selectedSize,
+                        quantity,
+                        unitPrice: piece.unitPrice,
+                        image: piece.image
+                    });
+                }
+                if (modalFeedback) {
+                    modalFeedback.textContent = `${quantity} × ${piece.name} (taille ${selectedSize}) ajouté au panier.`;
+                }
+            });
+        }
+
+        if (removeFromCartBtn) {
+            removeFromCartBtn.addEventListener('click', () => {
+                const piece = HOMME_PIECES[activePieceKey];
+                const removed = typeof removeItemFromZaccardCart === 'function'
+                    ? removeItemFromZaccardCart(piece.id, selectedSize, quantity)
+                    : 0;
+                if (modalFeedback) {
+                    modalFeedback.textContent = removed > 0
+                        ? `${removed} × ${piece.name} (taille ${selectedSize}) retiré du panier.`
+                        : 'Cet article (avec cette taille) n’est pas dans le panier.';
+                }
+            });
+        }
+
+        if (buyNowBtn) {
+            buyNowBtn.addEventListener('click', () => {
+                const piece = HOMME_PIECES[activePieceKey];
+                if (typeof addItemToZaccardCart === 'function') {
+                    addItemToZaccardCart({
+                        id: piece.id,
+                        name: piece.name,
+                        size: selectedSize,
+                        quantity,
+                        unitPrice: piece.unitPrice,
+                        image: piece.image
+                    });
+                }
+                if (modalFeedback) {
+                    modalFeedback.textContent = `Achat direct préparé : ${quantity} × ${piece.name} — taille ${selectedSize} (${piece.price} l’unité).`;
+                }
+            });
+        }
+
+        document.addEventListener('zaccard:favorites-updated', syncFavoriteUi);
+    </script>
+
+    
+
+    
+
+    <script src="../js/app.js"></script>
+    <script src="../js/cart-drawer.js"></script>
+    <script src="../js/search.js" defer></script>
+
+</body>
+</html>
