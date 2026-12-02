@@ -30,8 +30,6 @@
     const openCartFromAccountBtn = document.getElementById('openCartFromAccountBtn');
     const logoutBtn = document.getElementById('accountLogoutBtn');
 
-    if (!drawer || !backdrop) return;
-
     let currentUser = null;
 
     function notifyAuthChanged(user) {
@@ -147,6 +145,8 @@
             );
         }
 
+        if (!drawer || !backdrop) return;
+
         if (loggedIn && currentUser) {
             if (guestView) guestView.hidden = true;
             if (memberView) memberView.hidden = false;
@@ -196,6 +196,7 @@
     }
 
     function openDrawer() {
+        if (!drawer || !backdrop) return;
         syncSession();
         drawer.classList.add('is-open');
         backdrop.classList.add('is-open');
@@ -204,6 +205,7 @@
     }
 
     function closeDrawer() {
+        if (!drawer || !backdrop) return;
         drawer.classList.remove('is-open');
         backdrop.classList.remove('is-open');
         document.body.classList.remove('account-drawer-open');
@@ -218,10 +220,10 @@
     }
 
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
             closeDrawer();
         }
     });
