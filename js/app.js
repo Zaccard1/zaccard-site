@@ -313,6 +313,7 @@ document.addEventListener('zaccard:auth-changed', (event) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     refreshZaccardCartDisplay();
+    document.dispatchEvent(new CustomEvent('zaccard:favorites-updated', { detail: { favorites: getZaccardFavorites() } }));
 });
 
 window.addEventListener('storage', (event) => {
