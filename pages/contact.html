@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — ZACCARD</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="zaccard-page zaccard-contact-page">
+
+    <!-- ===== HEADER / NAVIGATION ===== -->
+    <header class="header" id="mainHeader">
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <div class="logo">
+                <a href="../index.html">ZACCARD</a>
+            </div>
+
+            <!-- LIENS DE NAVIGATION -->
+            <ul class="nav-links">
+                <li><a href="../pages/homme.html">Homme</a></li>
+                <li><a href="../pages/femme.html">Femme</a></li>
+                <li><a href="../index.html" class="active">Accueil</a></li>
+                <li><a href="../pages/nouveautes.html">Nouveautés</a></li>
+                <li><a href="../pages/collections.html">Collections</a></li>
+            </ul>
+
+            <!-- ICÔNES À DROITE -->
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher..." aria-label="Rechercher">
+                </div>
+
+                <a href="#panier" class="cart-link" id="cartLink" aria-label="Mon panier" data-open-cart>
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span class="cart-count" id="cartCount">0</span>
+</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="contact-main">
+        <p class="contact-kicker">Service &amp; échanges</p>
+        <h1 class="contact-title">Contact</h1>
+        <p class="contact-lead">
+            Une question sur une coupe, une disponibilité, une commande ou une demande particulière ? Écrivez-nous via le formulaire ci-dessous.
+        </p>
+
+        <div class="contact-grid">
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="contact-row-two">
+                    <div class="contact-field">
+                        <label for="contactNom">Nom</label>
+                        <input type="text" id="contactNom" name="nom" placeholder="Ex. Laurent" required />
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contactPrenom">Prénom</label>
+                        <input type="text" id="contactPrenom" name="prenom" placeholder="Ex. Camille" required />
+                    </div>
+                </div>
+
+                <div class="contact-row-two">
+                    <div class="contact-field">
+                        <label for="contactEmail">Adresse e-mail</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="camille@exemple.fr" required />
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contactPhone">Téléphone <span>(facultatif)</span></label>
+                        <input type="tel" id="contactPhone" name="telephone" placeholder="+32 4XX XX XX XX" />
+                    </div>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactSubject">Sujet</label>
+                    <select id="contactSubject" name="subject">
+                        <option value="Question sur une pièce">Question sur une pièce / taille</option>
+                        <option value="Commande et livraison">Commande et livraison</option>
+                        <option value="Retours et échanges">Retours et échanges</option>
+                        <option value="Autre demande">Autre demande</option>
+                    </select>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" placeholder="Décrivez votre demande..." required></textarea>
+                </div>
+
+                <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                    <label for="contactWebsite">Site web</label>
+                    <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <button type="submit" class="contact-submit-btn">Envoyer le message</button>
+                <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <aside class="contact-aside">
+                <div>
+                    <h2>Adresse directe</h2>
+                    <p><strong>[Adresse e-mail de contact à compléter]</strong></p>
+                </div>
+
+                <div>
+                    <h2>Réponse &amp; suivi</h2>
+                    <p>Réponse habituelle sous 24 à 48 heures ouvrées. Pensez à préciser la référence ou la taille concernée si votre question porte sur un vêtement.</p>
+                </div>
+
+                <div>
+                    <h2>Cadre du site</h2>
+                    <p>Site de démonstration ZACCARD : l’envoi réel vers une boîte de réception sera branché à l’étape suivante.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const contactStatus = document.getElementById('contactStatus');
+
+        function isValidEmailFormat(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        }
+
+        if (contactForm && contactStatus) {
+            const submitBtn = contactForm.querySelector('.contact-submit-btn');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                contactStatus.textContent = '';
+
+                const honeypot = document.getElementById('contactWebsite');
+                if (honeypot && honeypot.value.trim() !== '') {
+                    contactStatus.textContent = 'Votre message a bien été envoyé.';
+                    contactForm.reset();
+                    return;
+                }
+
+                const nom = document.getElementById('contactNom').value.trim();
+                const prenom = document.getElementById('contactPrenom').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const telephoneRaw = document.getElementById('contactPhone').value.trim();
+                const subject = document.getElementById('contactSubject').value;
+                const message = document.getElementById('contactMessage').value.trim();
+
+                if (!nom || !prenom || !email || !message) {
+                    contactStatus.textContent = 'Merci de renseigner votre nom, votre prénom, votre e-mail et votre message.';
+                    return;
+                }
+
+                if (!isValidEmailFormat(email)) {
+                    contactStatus.textContent = 'Merci de saisir une adresse e-mail valide.';
+                    return;
+                }
+
+                if (message.length < 5) {
+                    contactStatus.textContent = 'Votre message est un peu court (5 caractères minimum).';
+                    return;
+                }
+
+                const client = window.zaccardSupabase;
+                if (!client) {
+                    contactStatus.textContent = 'Service de contact indisponible pour le moment.';
+                    return;
+                }
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Envoi en cours...';
+                }
+
+                try {
+                    const currentUser = window.zaccardCurrentUser || null;
+                    const payload = {
+                        nom,
+                        prenom,
+                        email,
+                        telephone: telephoneRaw || null,
+                        subject,
+                        message,
+                        user_id: currentUser && currentUser.id ? currentUser.id : null
+                    };
+
+                    const { error } = await client
+                        .from('contact_messages')
+                        .insert([payload]);
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    contactStatus.textContent = 'Votre message a bien été enregistré. Nous vous répondrons dès que possible.';
+                    contactForm.reset();
+                } catch (err) {
+                    console.error('Erreur envoi formulaire contact :', err);
+                    contactStatus.textContent = 'Une erreur est survenue lors de l’envoi. Veuillez réessayer dans un instant.';
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Envoyer le message';
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/account-drawer.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/cart-drawer.js"></script>
+    <script src="../js/search.js" defer></script>
+</body>
+</html>
