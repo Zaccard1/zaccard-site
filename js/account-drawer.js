@@ -1,6 +1,10 @@
 (function () {
-    const STORAGE_USER_KEY = 'zaccard_member_account_v1';
-    const STORAGE_SESSION_KEY = 'zaccard_member_logged_in_v1';
+    const SUPABASE_URL = 'https://lkuxydsjurvxobkxbxdn.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9wVuwMJHP2gGn3IJA9Gpmw_6sMYF1Kb';
+
+    const supabaseClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
 
     const triggerBtn = document.getElementById('accountTriggerBtn');
     const backdrop = document.getElementById('accountBackdrop');
@@ -25,6 +29,8 @@
     const logoutBtn = document.getElementById('accountLogoutBtn');
 
     if (!drawer || !backdrop) return;
+
+    let currentUser = null;
 
     function evaluatePassword(pwd) {
         const hasMinLength = pwd.length >= 8;
@@ -90,19 +96,6 @@
         });
     }
 
-    function getSavedAccount() {
-        try {
-            const raw = localStorage.getItem(STORAGE_USER_KEY);
-            return raw ? JSON.parse(raw) : null;
-        } catch (err) {
-            return null;
-        }
-    }
-
-    function isLoggedIn() {
-        return localStorage.getItem(STORAGE_SESSION_KEY) === 'true';
-    }
-
     function setTab(tabName) {
         tabs.forEach((btn) => {
             const active = btn.getAttribute('data-account-tab') === tabName;
@@ -116,47 +109,58 @@
         if (registerMessage) registerMessage.textContent = '';
     }
 
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function renderAccountState() {
-        const account = getSavedAccount();
-        const loggedIn = Boolean(account && isLoggedIn());
+        const loggedIn = Boolean(currentUser);
+        const meta = (currentUser && currentUser.user_metadata) || {};
+        const prenom = meta.prenom || 'Membre';
+        const nom = meta.nom || '';
+        const sexe = meta.sexe || 'Non renseigné';
+        const lieu = meta.lieu || 'Non renseigné';
+        const phoneText = meta.telephone && String(meta.telephone).trim()
+            ? String(meta.telephone).trim()
+            : 'Non renseigné';
 
         if (triggerBtn) {
             triggerBtn.classList.toggle('is-connected', loggedIn);
             triggerBtn.setAttribute(
                 'aria-label',
-                loggedIn ? `Compte de ${account.prenom} ${account.nom}` : 'Mon compte'
+                loggedIn ? `Compte de ${prenom} ${nom}`.trim() : 'Mon compte'
             );
         }
 
-        if (loggedIn && account) {
+        if (loggedIn && currentUser) {
             if (guestView) guestView.hidden = true;
             if (memberView) memberView.hidden = false;
 
             if (greetingEl) {
-                greetingEl.textContent = `Bonjour, ${account.prenom} ${account.nom}`;
+                greetingEl.textContent = `Bonjour, ${prenom} ${nom}`.trim();
             }
 
             if (summaryEl) {
-                const phoneText = account.telephone && account.telephone.trim()
-                    ? account.telephone.trim()
-                    : 'Non renseigné';
-
                 summaryEl.innerHTML = `
                     <div class="account-summary-row">
                         <span class="account-summary-key">Nom complet</span>
-                        <span class="account-summary-val">${escapeHtml(account.prenom)} ${escapeHtml(account.nom)}</span>
+                        <span class="account-summary-val">${escapeHtml(`${prenom} ${nom}`.trim())}</span>
                     </div>
                     <div class="account-summary-row">
                         <span class="account-summary-key">E-mail</span>
-                        <span class="account-summary-val">${escapeHtml(account.email)}</span>
+                        <span class="account-summary-val">${escapeHtml(currentUser.email)}</span>
                     </div>
                     <div class="account-summary-row">
                         <span class="account-summary-key">Sexe</span>
-                        <span class="account-summary-val">${escapeHtml(account.sexe)}</span>
+                        <span class="account-summary-val">${escapeHtml(sexe)}</span>
                     </div>
                     <div class="account-summary-row">
                         <span class="account-summary-key">Ville / Pays</span>
-                        <span class="account-summary-val">${escapeHtml(account.lieu)}</span>
+                        <span class="account-summary-val">${escapeHtml(lieu)}</span>
                     </div>
                     <div class="account-summary-row">
                         <span class="account-summary-key">Téléphone</span>
@@ -170,16 +174,19 @@
         }
     }
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+    async function syncSession() {
+        if (!supabaseClient) {
+            currentUser = null;
+            renderAccountState();
+            return;
+        }
+        const { data } = await supabaseClient.auth.getUser();
+        currentUser = (data && data.user) ? data.user : null;
+        renderAccountState();
     }
 
     function openDrawer() {
-        renderAccountState();
+        syncSession();
         drawer.classList.add('is-open');
         backdrop.classList.add('is-open');
         document.body.classList.add('account-drawer-open');
@@ -216,36 +223,48 @@
     });
 
     if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (loginMessage) loginMessage.textContent = '';
 
-            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            if (!supabaseClient) {
+                if (loginMessage) loginMessage.textContent = 'Configuration Supabase incomplète (URL manquante).';
+                return;
+            }
+
+            const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
-            const saved = getSavedAccount();
 
             if (!email || !password) {
                 if (loginMessage) loginMessage.textContent = 'Veuillez renseigner votre e-mail et votre mot de passe.';
                 return;
             }
 
-            if (!saved || saved.email.toLowerCase() !== email || saved.password !== password) {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
                 if (loginMessage) {
-                    loginMessage.textContent = 'Identifiants introuvables. Vérifiez votre saisie ou créez un compte.';
+                    loginMessage.textContent = error.message.toLowerCase().includes('confirm')
+                        ? 'Votre adresse e-mail n’a pas encore été confirmée. Vérifiez votre boîte mail.'
+                        : 'E-mail ou mot de passe incorrect.';
                 }
                 return;
             }
 
-            localStorage.setItem(STORAGE_SESSION_KEY, 'true');
+            currentUser = data.user;
             loginForm.reset();
             renderAccountState();
         });
     }
 
     if (registerForm) {
-        registerForm.addEventListener('submit', (e) => {
+        registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (registerMessage) registerMessage.textContent = '';
+
+            if (!supabaseClient) {
+                registerMessage.textContent = 'Configuration Supabase incomplète (URL manquante).';
+                return;
+            }
 
             const nom = document.getElementById('regNom').value.trim();
             const prenom = document.getElementById('regPrenom').value.trim();
@@ -289,27 +308,41 @@
                 return;
             }
 
-            const newAccount = {
-                nom,
-                prenom,
-                sexe,
+            const { data, error } = await supabaseClient.auth.signUp({
                 email,
                 password,
-                telephone,
-                lieu
-            };
+                options: {
+                    data: { nom, prenom, sexe, telephone, lieu },
+                    emailRedirectTo: window.location.origin + window.location.pathname
+                }
+            });
 
-            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(newAccount));
-            localStorage.setItem(STORAGE_SESSION_KEY, 'true');
+            if (error) {
+                registerMessage.textContent = error.message;
+                return;
+            }
+
             registerForm.reset();
             updatePasswordUI('');
-            renderAccountState();
+
+            if (data && data.session) {
+                currentUser = data.user;
+                renderAccountState();
+            } else {
+                setTab('login');
+                if (loginMessage) {
+                    loginMessage.textContent = 'Compte créé : un e-mail de confirmation vient d’être envoyé. Cliquez sur le lien reçu puis connectez-vous.';
+                }
+            }
         });
     }
 
     if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-            localStorage.setItem(STORAGE_SESSION_KEY, 'false');
+        logoutBtn.addEventListener('click', async () => {
+            if (supabaseClient) {
+                await supabaseClient.auth.signOut();
+            }
+            currentUser = null;
             setTab('login');
             renderAccountState();
         });
@@ -325,5 +358,12 @@
         });
     }
 
-    renderAccountState();
+    if (supabaseClient) {
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+            currentUser = (session && session.user) ? session.user : null;
+            renderAccountState();
+        });
+    }
+
+    syncSession();
 })();
