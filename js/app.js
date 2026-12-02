@@ -1,38 +1,16 @@
-const ZACCARD_CART_KEY = 'zaccard_cart_count';
-
-function getZaccardCartCount() {
-    const raw = localStorage.getItem(ZACCARD_CART_KEY);
-    const parsed = parseInt(raw || '0', 10);
-    return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
-}
-
-function setZaccardCartCount(newCount) {
-    const safeCount = Math.max(0, newCount);
-    localStorage.setItem(ZACCARD_CART_KEY, String(safeCount));
-    refreshZaccardCartDisplay();
-}
-
-function refreshZaccardCartDisplay() {
-    const count = getZaccardCartCount();
-    const badges = document.querySelectorAll('#cartCount, .cart-count');
-    badges.forEach((badge) => {
-        badge.textContent = String(count);
-    });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    refreshZaccardCartDisplay();
-});
-
-window.addEventListener('storage', (event) => {
-    if (event.key === ZACCARD_CART_KEY) {
-        refreshZaccardCartDisplay();
-    }
-});
-
 const ZACCARD_CART_COUNT_KEY = 'zaccard_cart_count';
 const ZACCARD_CART_ITEMS_KEY = 'zaccard_cart_items';
 const ZACCARD_FAVORITES_KEY = 'zaccard_favorites';
+
+let activeCartUser = window.zaccardCurrentUser || null;
+let cloudSyncTimer = null;
+
+function getActiveCartStorageKey() {
+    if (activeCartUser && activeCartUser.id) {
+        return `${ZACCARD_CART_ITEMS_KEY}_user_${activeCartUser.id}`;
+    }
+    return `${ZACCARD_CART_ITEMS_KEY}_guest`;
+}
 
 function parsePriceValue(priceInput) {
     if (typeof priceInput === 'number') {
@@ -57,11 +35,17 @@ function formatEuroPrice(amount) {
     );
 }
 
+function normalizeCartItems(items) {
+    return Array.isArray(items)
+        ? items.filter((item) => item && (parseInt(item.quantity, 10) || 0) > 0)
+        : [];
+}
+
 function getZaccardCartItems() {
     try {
-        const raw = localStorage.getItem(ZACCARD_CART_ITEMS_KEY);
+        const raw = localStorage.getItem(getActiveCartStorageKey());
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        return normalizeCartItems(parsed);
     } catch {
         return [];
     }
@@ -69,12 +53,7 @@ function getZaccardCartItems() {
 
 function getZaccardCartCount() {
     const items = getZaccardCartItems();
-    if (items.length > 0) {
-        return items.reduce((sum, item) => sum + (parseInt(item.quantity, 10) || 0), 0);
-    }
-    const raw = localStorage.getItem(ZACCARD_CART_COUNT_KEY);
-    const parsed = parseInt(raw || '0', 10);
-    return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
+    return items.reduce((sum, item) => sum + (parseInt(item.quantity, 10) || 0), 0);
 }
 
 function getZaccardCartSubtotal() {
@@ -85,15 +64,47 @@ function getZaccardCartSubtotal() {
     }, 0);
 }
 
-function saveZaccardCartItems(items) {
-    const normalized = Array.isArray(items)
-        ? items.filter((item) => item && (parseInt(item.quantity, 10) || 0) > 0)
-        : [];
-    localStorage.setItem(ZACCARD_CART_ITEMS_KEY, JSON.stringify(normalized));
+async function pushCartToSupabase(items) {
+    const client = window.zaccardSupabase;
+    if (!client || !activeCartUser || !activeCartUser.id) return;
+
+    try {
+        const { data, error } = await client.auth.updateUser({
+            data: { cart: items }
+        });
+        if (!error && data && data.user) {
+            activeCartUser = data.user;
+            window.zaccardCurrentUser = data.user;
+        }
+    } catch (err) {
+        console.warn('Synchronisation panier Supabase différée :', err);
+    }
+}
+
+function scheduleCloudCartSync(items) {
+    if (!activeCartUser || !activeCartUser.id) return;
+    if (cloudSyncTimer) {
+        clearTimeout(cloudSyncTimer);
+    }
+    cloudSyncTimer = setTimeout(() => {
+        pushCartToSupabase(items);
+    }, 250);
+}
+
+function saveZaccardCartItems(items, options = {}) {
+    const normalized = normalizeCartItems(items);
+    const storageKey = getActiveCartStorageKey();
+    localStorage.setItem(storageKey, JSON.stringify(normalized));
+
     const totalQty = normalized.reduce((sum, item) => sum + (parseInt(item.quantity, 10) || 0), 0);
     localStorage.setItem(ZACCARD_CART_COUNT_KEY, String(totalQty));
+
     refreshZaccardCartDisplay();
     document.dispatchEvent(new CustomEvent('zaccard:cart-updated', { detail: { items: normalized, totalQty } }));
+
+    if (options.syncCloud !== false) {
+        scheduleCloudCartSync(normalized);
+    }
 }
 
 function setZaccardCartCount(newCount) {
@@ -227,6 +238,32 @@ function refreshZaccardCartDisplay() {
     });
 }
 
+document.addEventListener('zaccard:auth-changed', (event) => {
+    const user = (event.detail && event.detail.user) ? event.detail.user : null;
+    activeCartUser = user;
+
+    if (user && user.id) {
+        const userKey = `${ZACCARD_CART_ITEMS_KEY}_user_${user.id}`;
+        const cloudCart = normalizeCartItems(user.user_metadata && user.user_metadata.cart);
+        let localCart = [];
+        try {
+            localCart = normalizeCartItems(JSON.parse(localStorage.getItem(userKey) || '[]'));
+        } catch {
+            localCart = [];
+        }
+
+        if (cloudCart.length > 0) {
+            saveZaccardCartItems(cloudCart, { syncCloud: false });
+        } else if (localCart.length > 0) {
+            saveZaccardCartItems(localCart, { syncCloud: true });
+        } else {
+            saveZaccardCartItems([], { syncCloud: false });
+        }
+    } else {
+        saveZaccardCartItems(getZaccardCartItems(), { syncCloud: false });
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     refreshZaccardCartDisplay();
 });
@@ -234,8 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('storage', (event) => {
     if (
         event.key === ZACCARD_CART_COUNT_KEY ||
-        event.key === ZACCARD_CART_ITEMS_KEY ||
-        event.key === ZACCARD_FAVORITES_KEY
+        event.key === ZACCARD_FAVORITES_KEY ||
+        (event.key && event.key.startsWith(ZACCARD_CART_ITEMS_KEY))
     ) {
         refreshZaccardCartDisplay();
         document.dispatchEvent(new CustomEvent('zaccard:cart-updated'));

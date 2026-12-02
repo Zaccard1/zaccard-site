@@ -6,6 +6,8 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
+    window.zaccardSupabase = supabaseClient;
+
     const triggerBtn = document.getElementById('accountTriggerBtn');
     const backdrop = document.getElementById('accountBackdrop');
     const drawer = document.getElementById('accountDrawer');
@@ -31,6 +33,15 @@
     if (!drawer || !backdrop) return;
 
     let currentUser = null;
+
+    function notifyAuthChanged(user) {
+        currentUser = user || null;
+        window.zaccardCurrentUser = currentUser;
+        renderAccountState();
+        document.dispatchEvent(new CustomEvent('zaccard:auth-changed', {
+            detail: { user: currentUser }
+        }));
+    }
 
     function evaluatePassword(pwd) {
         const hasMinLength = pwd.length >= 8;
@@ -176,13 +187,12 @@
 
     async function syncSession() {
         if (!supabaseClient) {
-            currentUser = null;
-            renderAccountState();
+            notifyAuthChanged(null);
             return;
         }
         const { data } = await supabaseClient.auth.getUser();
-        currentUser = (data && data.user) ? data.user : null;
-        renderAccountState();
+        const user = (data && data.user) ? data.user : null;
+        notifyAuthChanged(user);
     }
 
     function openDrawer() {
@@ -250,9 +260,8 @@
                 return;
             }
 
-            currentUser = data.user;
             loginForm.reset();
-            renderAccountState();
+            notifyAuthChanged(data.user);
         });
     }
 
@@ -312,7 +321,7 @@
                 email,
                 password,
                 options: {
-                    data: { nom, prenom, sexe, telephone, lieu },
+                    data: { nom, prenom, sexe, telephone, lieu, cart: [] },
                     emailRedirectTo: window.location.origin + window.location.pathname
                 }
             });
@@ -326,8 +335,7 @@
             updatePasswordUI('');
 
             if (data && data.session) {
-                currentUser = data.user;
-                renderAccountState();
+                notifyAuthChanged(data.user);
             } else {
                 setTab('login');
                 if (loginMessage) {
@@ -342,9 +350,8 @@
             if (supabaseClient) {
                 await supabaseClient.auth.signOut();
             }
-            currentUser = null;
             setTab('login');
-            renderAccountState();
+            notifyAuthChanged(null);
         });
     }
 
@@ -360,8 +367,8 @@
 
     if (supabaseClient) {
         supabaseClient.auth.onAuthStateChange((_event, session) => {
-            currentUser = (session && session.user) ? session.user : null;
-            renderAccountState();
+            const user = (session && session.user) ? session.user : null;
+            notifyAuthChanged(user);
         });
     }
 
