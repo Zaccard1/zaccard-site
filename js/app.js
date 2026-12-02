@@ -3,13 +3,21 @@ const ZACCARD_CART_ITEMS_KEY = 'zaccard_cart_items';
 const ZACCARD_FAVORITES_KEY = 'zaccard_favorites';
 
 let activeCartUser = window.zaccardCurrentUser || null;
-let cloudSyncTimer = null;
+let cartCloudSyncTimer = null;
+let favoritesCloudSyncTimer = null;
 
 function getActiveCartStorageKey() {
     if (activeCartUser && activeCartUser.id) {
         return `${ZACCARD_CART_ITEMS_KEY}_user_${activeCartUser.id}`;
     }
     return `${ZACCARD_CART_ITEMS_KEY}_guest`;
+}
+
+function getActiveFavoritesStorageKey() {
+    if (activeCartUser && activeCartUser.id) {
+        return `${ZACCARD_FAVORITES_KEY}_user_${activeCartUser.id}`;
+    }
+    return `${ZACCARD_FAVORITES_KEY}_guest`;
 }
 
 function parsePriceValue(priceInput) {
@@ -41,6 +49,12 @@ function normalizeCartItems(items) {
         : [];
 }
 
+function normalizeFavorites(favs) {
+    return Array.isArray(favs)
+        ? favs.filter((fav) => fav && String(fav.id || '').trim() !== '')
+        : [];
+}
+
 function getZaccardCartItems() {
     try {
         const raw = localStorage.getItem(getActiveCartStorageKey());
@@ -64,30 +78,40 @@ function getZaccardCartSubtotal() {
     }, 0);
 }
 
-async function pushCartToSupabase(items) {
+async function pushUserMetadataToSupabase(patchData) {
     const client = window.zaccardSupabase;
     if (!client || !activeCartUser || !activeCartUser.id) return;
 
     try {
         const { data, error } = await client.auth.updateUser({
-            data: { cart: items }
+            data: patchData
         });
         if (!error && data && data.user) {
             activeCartUser = data.user;
             window.zaccardCurrentUser = data.user;
         }
     } catch (err) {
-        console.warn('Synchronisation panier Supabase différée :', err);
+        console.warn('Synchronisation Supabase différée :', err);
     }
 }
 
-function scheduleCloudCartSync(items) {
+function scheduleCartCloudSync(items) {
     if (!activeCartUser || !activeCartUser.id) return;
-    if (cloudSyncTimer) {
-        clearTimeout(cloudSyncTimer);
+    if (cartCloudSyncTimer) {
+        clearTimeout(cartCloudSyncTimer);
     }
-    cloudSyncTimer = setTimeout(() => {
-        pushCartToSupabase(items);
+    cartCloudSyncTimer = setTimeout(() => {
+        pushUserMetadataToSupabase({ cart: items });
+    }, 250);
+}
+
+function scheduleFavoritesCloudSync(favs) {
+    if (!activeCartUser || !activeCartUser.id) return;
+    if (favoritesCloudSyncTimer) {
+        clearTimeout(favoritesCloudSyncTimer);
+    }
+    favoritesCloudSyncTimer = setTimeout(() => {
+        pushUserMetadataToSupabase({ favorites: favs });
     }, 250);
 }
 
@@ -103,7 +127,7 @@ function saveZaccardCartItems(items, options = {}) {
     document.dispatchEvent(new CustomEvent('zaccard:cart-updated', { detail: { items: normalized, totalQty } }));
 
     if (options.syncCloud !== false) {
-        scheduleCloudCartSync(normalized);
+        scheduleCartCloudSync(normalized);
     }
 }
 
@@ -181,18 +205,23 @@ function clearZaccardCart() {
 
 function getZaccardFavorites() {
     try {
-        const raw = localStorage.getItem(ZACCARD_FAVORITES_KEY);
+        const raw = localStorage.getItem(getActiveFavoritesStorageKey());
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        return normalizeFavorites(parsed);
     } catch {
         return [];
     }
 }
 
-function saveZaccardFavorites(favs) {
-    const list = Array.isArray(favs) ? favs : [];
-    localStorage.setItem(ZACCARD_FAVORITES_KEY, JSON.stringify(list));
+function saveZaccardFavorites(favs, options = {}) {
+    const list = normalizeFavorites(favs);
+    const storageKey = getActiveFavoritesStorageKey();
+    localStorage.setItem(storageKey, JSON.stringify(list));
     document.dispatchEvent(new CustomEvent('zaccard:favorites-updated', { detail: { favorites: list } }));
+
+    if (options.syncCloud !== false) {
+        scheduleFavoritesCloudSync(list);
+    }
 }
 
 function isZaccardFavorite(id) {
@@ -243,11 +272,11 @@ document.addEventListener('zaccard:auth-changed', (event) => {
     activeCartUser = user;
 
     if (user && user.id) {
-        const userKey = `${ZACCARD_CART_ITEMS_KEY}_user_${user.id}`;
+        const userCartKey = `${ZACCARD_CART_ITEMS_KEY}_user_${user.id}`;
         const cloudCart = normalizeCartItems(user.user_metadata && user.user_metadata.cart);
         let localCart = [];
         try {
-            localCart = normalizeCartItems(JSON.parse(localStorage.getItem(userKey) || '[]'));
+            localCart = normalizeCartItems(JSON.parse(localStorage.getItem(userCartKey) || '[]'));
         } catch {
             localCart = [];
         }
@@ -259,8 +288,26 @@ document.addEventListener('zaccard:auth-changed', (event) => {
         } else {
             saveZaccardCartItems([], { syncCloud: false });
         }
+
+        const userFavKey = `${ZACCARD_FAVORITES_KEY}_user_${user.id}`;
+        const cloudFavs = normalizeFavorites(user.user_metadata && user.user_metadata.favorites);
+        let localFavs = [];
+        try {
+            localFavs = normalizeFavorites(JSON.parse(localStorage.getItem(userFavKey) || '[]'));
+        } catch {
+            localFavs = [];
+        }
+
+        if (cloudFavs.length > 0) {
+            saveZaccardFavorites(cloudFavs, { syncCloud: false });
+        } else if (localFavs.length > 0) {
+            saveZaccardFavorites(localFavs, { syncCloud: true });
+        } else {
+            saveZaccardFavorites([], { syncCloud: false });
+        }
     } else {
         saveZaccardCartItems(getZaccardCartItems(), { syncCloud: false });
+        saveZaccardFavorites(getZaccardFavorites(), { syncCloud: false });
     }
 });
 
@@ -271,11 +318,13 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('storage', (event) => {
     if (
         event.key === ZACCARD_CART_COUNT_KEY ||
-        event.key === ZACCARD_FAVORITES_KEY ||
         (event.key && event.key.startsWith(ZACCARD_CART_ITEMS_KEY))
     ) {
         refreshZaccardCartDisplay();
         document.dispatchEvent(new CustomEvent('zaccard:cart-updated'));
+    }
+
+    if (event.key && event.key.startsWith(ZACCARD_FAVORITES_KEY)) {
         document.dispatchEvent(new CustomEvent('zaccard:favorites-updated'));
     }
 });

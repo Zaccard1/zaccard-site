@@ -908,3 +908,45 @@ body.dark-section .scroll-top-btn {
     }
 }
 
+/* ===== BOUTON RETOUR ACCUEIL (PAGES LÉGALES & À PROPOS) ===== */
+.legal-back-wrap {
+    margin-top: 3.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.legal-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 1rem 2rem;
+    background-color: #141414;
+    color: #F7F6F2;
+    border: 1px solid #141414;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transform: scale(1);
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.legal-back-btn:hover,
+.legal-back-btn:focus-visible {
+    background-color: transparent;
+    color: #141414;
+    border-color: #141414;
+    transform: scale(0.975);
+}
+
+.legal-back-btn:active {
+    transform: scale(0.96);
+}
+
